@@ -1,0 +1,40 @@
+
+
+{% extends 'Layout.html' %}
+{% block contenido %}
+
+{% import "_macros.html" as macros%}
+    <h1>Figuras Geometricas</h1>
+
+    <form action="/figuras" method="post">
+        {{macros.campo1('lado', 'Lado del cuadrado')}}
+
+        {{macros.campo1('base', 'Base del triangulo',"number")}}
+
+        {{macros.campo1('altura','Altura del triangulo')}}
+
+        {{macros.campo1('radio','Radio del circulo')}}
+
+<div class="flex items-center mb-4">
+    <input id="default-radio-1" type="radio" value="tri" name="figura" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+    <label for="default-radio-1" class="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Triangulo</label>
+</div>
+<div class="flex items-center">
+    <input id="default-radio-2" type="radio" value="cir" name="figura" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+    <label for="default-radio-2" class="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Circulo</label>
+</div>
+<div class="flex items-center">
+    <input id="default-radio-2" type="radio" value="rec" name="figura" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+    <label for="default-radio-2" class="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Rectangulo</label>
+</div>
+<div class="flex items-center">
+    <input id="default-radio-2" type="radio" value="pen" name="figura" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+    <label for="default-radio-2" class="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Pentagono</label>
+</div>
+
+        <button type="submit" class="btn btn-primary">Calcular</button>
+    </form>
+<div class="mb-3">
+        <h1>El area del {{fig}} es: {{res}}</h1>
+</div>
+{% endblock %}

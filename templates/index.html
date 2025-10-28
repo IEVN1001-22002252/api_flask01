@@ -1,0 +1,11 @@
+{% extends 'Layout.html' %}
+{% block contenido %}
+
+    <h1>Hi my friends</h1>
+    <h1>{{titulo}}</h1>
+
+    {%for item in listado %}
+        <p>{{item}}</p>
+    {% endfor %}
+
+{% endblock %}
